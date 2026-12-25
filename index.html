@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05060f;
+    color: #eef0f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+  .pf-root { background: #05060f; color: #eef0f7; min-height: 100vh; }
+  .pf-muted { color: #9a9ab0; }
+  .pf-muted-2 { color: #6f6f88; }
+  .pf-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Courier New', monospace; font-size: 12px;
+    color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35);
+    background: rgba(52,211,153,0.07); border-radius: 999px; padding: 6px 14px;
+  }
+  .pf-dot { width: 6px; height: 6px; border-radius: 999px; background: #34d399; }
+  .pf-heading-gradient {
+    background: linear-gradient(90deg, #a78bfa, #e0aaff, #6ee7b7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .pf-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(5,6,15,0.82); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .pf-navlink { color: #9a9ab0; background: none; border: none; cursor: pointer; font-size: 14px; font-weight: 500; transition: color .15s; }
+  .pf-navlink:hover { color: #fff; }
+  .pf-navlink.active { color: #6ee7b7; }
+  .pf-navcta {
+    border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7; border-radius: 999px;
+    padding: 8px 18px; font-size: 14px; font-weight: 600; background: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: background .15s;
+  }
+  .pf-navcta:hover { background: rgba(52,211,153,0.12); }
+  .pf-mobilebtn { background: none; border: none; color: #e5e5f0; cursor: pointer; }
+  .pf-mobilemenu { border-top: 1px solid rgba(255,255,255,0.07); background: rgba(5,6,15,0.98); }
+  .pf-orb { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; }
+  .pf-orb-violet { background: rgba(139,92,246,0.35); }
+  .pf-orb-green { background: rgba(16,185,129,0.28); }
+  .pf-grid-overlay {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
+    background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .pf-btn-primary {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 12px;
+    background: linear-gradient(90deg, #8b5cf6, #34d399); color: #05060f;
+    font-weight: 700; padding: 12px 24px; border: none; cursor: pointer;
+    box-shadow: 0 0 30px -8px rgba(139,92,246,0.6); transition: opacity .15s;
+    text-decoration: none;
+  }
+  .pf-btn-primary:hover { opacity: 0.9; }
+  .pf-btn-outline {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18); color: #d5d5e5; font-weight: 600;
+    padding: 12px 24px; background: none; cursor: pointer; transition: border-color .15s, color .15s;
+    text-decoration: none;
+  }
+  .pf-btn-outline:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+  .pf-social { color: #6f6f88; transition: color .15s; }
+  .pf-social:hover { color: #fff; }
+  .pf-terminal {
+    border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(13,13,22,0.85); backdrop-filter: blur(6px);
+    box-shadow: 0 0 60px -14px rgba(139,92,246,0.4); overflow: hidden;
+  }
+  .pf-terminal-head {
+    display: flex; align-items: center; gap: 6px; padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);
+  }
+  .pf-terminal-body { padding: 22px; font-family: 'Courier New', monospace; font-size: 13.5px; color: #b8b8cc; line-height: 1.9; }
+  .pf-card {
+    position: relative; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03); padding: 24px; transition: background .15s, box-shadow .2s, border-color .2s;
+  }
+  .pf-card:hover { background: rgba(255,255,255,0.05); box-shadow: 0 0 35px -10px rgba(139,92,246,0.55); }
+  .pf-card-violet { border-color: rgba(139,92,246,0.3); }
+  .pf-card-green { border-color: rgba(52,211,153,0.3); }
+  .pf-chip {
+    font-family: 'Courier New', monospace; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; border: 1px solid;
+  }
+  .pf-chip-violet { color: #c4b5fd; background: rgba(139,92,246,0.12); border-color: rgba(139,92,246,0.35); }
+  .pf-chip-green { color: #6ee7b7; background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); }
+  .pf-tag {
+    font-family: 'Courier New', monospace; font-size: 12px; color: #9a9ab0;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 4px 8px;
+  }
+  .pf-link-cta { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; opacity: 0.85; transition: opacity .15s; }
+  .pf-link-cta:hover { opacity: 1; }
+  .pf-text-violet { color: #c4b5fd; }
+  .pf-text-green { color: #6ee7b7; }
+  .pf-skill-chip {
+    display: inline-flex; align-items: center; gap: 10px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+    padding: 12px 16px; transition: border-color .2s, box-shadow .2s;
+  }
+  .pf-skill-chip:hover { border-color: rgba(139,92,246,0.5); box-shadow: 0 0 20px -8px rgba(139,92,246,0.6); }
+  .pf-input {
+    width: 100%; border-radius: 10px; background: #0d0d16; border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; padding: 11px 14px; outline: none; font-size: 14px; transition: box-shadow .15s, border-color .15s;
+  }
+  .pf-input::placeholder { color: #55556b; }
+  .pf-input:focus { border-color: rgba(139,92,246,0.6); box-shadow: 0 0 0 3px rgba(139,92,246,0.25); }
+  .pf-error { color: #fb7185; font-size: 12px; margin-top: 6px; }
+  .pf-form-card { border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); padding: 32px; }
+  .pf-section-border { border-top: 1px solid rgba(255,255,255,0.07); }
+  .pf-blink { width: 2px; height: 16px; background: #6ee7b7; display: inline-block; animation: pf-pulse 1s infinite; }
+  @keyframes pf-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @media (max-width: 768px) {
+    .pf-nav-desktop { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pf-root" id="root">
+
+  <!-- NAVBAR -->
+  <header class="pf-nav">
+    <div style="max-width: 1152px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+      <button onclick="scrollTo('hero')" class="pf-navlink" style="display: flex; align-items: center; gap: 8px; font-family: 'Courier New', monospace; color: #eef0f7;">
+        <span class="pf-dot" style="box-shadow: 0 0 10px 2px rgba(52,211,153,0.8);"></span>
+        dev<span class="pf-text-violet">.</span>portfolio
+      </button>
+      <nav class="pf-nav-desktop" style="display: flex; align-items: center; gap: 32px;">
+        <button onclick="scrollTo('hero')" class="pf-navlink">Bosh sahifa</button>
+        <button onclick="scrollTo('projects')" class="pf-navlink">Loyihalar</button>
+        <button onclick="scrollTo('skills')" class="pf-navlink">Ko'nikmalar</button>
+        <button onclick="scrollTo('contact')" class="pf-navlink">Aloqa</button>
+      </nav>
+      <button onclick="scrollTo('contact')" class="pf-navcta pf-nav-desktop">Bog'lanish ↗</button>
+      <button class="pf-mobilebtn" style="display: none;" id="mobileBtn" onclick="toggleMenu()">☰</button>
+    </div>
+    <div id="mobileMenu" class="pf-mobilemenu" style="display: none; padding: 16px 24px; flex-direction: column; gap: 16px;">
+      <button onclick="scrollTo('hero')" class="pf-navlink" style="text-align: left;">Bosh sahifa</button>
+      <button onclick="scrollTo('projects')" class="pf-navlink" style="text-align: left;">Loyihalar</button>
+      <button onclick="scrollTo('skills')" class="pf-navlink" style="text-align: left;">Ko'nikmalar</button>
+      <button onclick="scrollTo('contact')" class="pf-navlink" style="text-align: left;">Aloqa</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" style="position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 64px; overflow: hidden;">
+    <div class="pf-orb pf-orb-violet" style="width: 420px; height: 420px; top: -130px; left: -100px;"></div>
+    <div class="pf-orb pf-orb-green" style="width: 380px; height: 380px; top: 160px; right: -100px;"></div>
+    <div class="pf-grid-overlay"></div>
+    <div style="max-width: 1152px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; position: relative; z-index: 10; width: 100%;">
+      <div>
+        <div class="pf-eyebrow" style="margin-bottom: 24px;">
+          <span class="pf-dot"></span>
+          $ portfolio --init --mode=ai-builder
+        </div>
+        <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #fff;">
+          G'oyalardan <span class="pf-heading-gradient">ishlaydigan mahsulot</span> gacha — tez va aniq.
+        </h1>
+        <p class="pf-muted" style="margin-top: 24px; font-size: 18px; line-height: 1.7; max-width: 520px;">
+          Salom, men veb-dasturchiman. Zamonaviy AI vositalari yordamida g'oyalarni tezkor prototiplarga, so'ng to'liq ishlaydigan mahsulotlarga aylantiraman.
+        </p>
+        <div class="pf-muted" style="margin-top: 20px; font-family: 'Courier New', monospace; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+          <span class="pf-text-violet">▸</span>
+          <span>Hozir o'rganyapman:</span>
+          <span class="pf-text-green" id="typewriter"></span>
+          <span class="pf-blink"></span>
+        </div>
+        <div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+          <a href="#projects" onclick="event.preventDefault(); scrollTo('projects')" class="pf-btn-primary">Loyihalarni ko'rish →</a>
+          <a href="#contact" onclick="event.preventDefault(); scrollTo('contact')" class="pf-btn-outline">Bog'lanish</a>
+        </div>
+        <div style="margin-top: 40px; display: flex; align-items: center; gap: 20px;">
+          <a href="#" class="pf-social">GitHub</a>
+          <a href="#" class="pf-social">LinkedIn</a>
+          <a href="#" class="pf-social">Email</a>
+        </div>
+      </div>
+      <div style="position: relative;">
+        <div class="pf-terminal">
+          <div class="pf-terminal-head">
+            <span style="width: 10px; height: 10px; border-radius: 999px; background: #fb7185;"></span>
+            <span style="width: 10px; height: 10px; border-radius: 999px; background: #fbbf24;"></span>
+            <span style="width: 10px; height: 10px; border-radius: 999px; background: #34d399;"></span>
+            <span class="pf-muted-2" style="margin-left: 12px; font-family: 'Courier New', monospace; font-size: 12px;">stack.sh</span>
+          </div>
+          <div class="pf-terminal-body">
+            <p><span class="pf-text-green">$</span> whoami</p>
+            <p class="pf-muted" style="padding-left: 16px;">AI vositalari bilan tez ishlovchi dasturchi</p>
+            <p><span class="pf-text-green">$</span> ls ./ai-tools</p>
+            <div style="padding-left: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <span class="pf-text-violet">✓ Lovable</span>
+              <span class="pf-text-violet">✓ v0</span>
+              <span class="pf-text-violet">✓ Bolt.new</span>
+              <span class="pf-text-violet">✓ Replit</span>
+            </div>
+            <p><span class="pf-text-green">$</span> npm run build --prod</p>
+            <p class="pf-muted-2" style="padding-left: 16px;">✓ 6 ta loyiha muvaffaqiyatli yig'ildi</p>
+            <p style="display: flex; align-items: center; gap: 8px;">
+              <span class="pf-text-green">$</span>
+              <span class="pf-blink" style="background: rgba(255,255,255,0.6);"></span>
+            </p>
+          </div>
+        </div>
+        <div class="pf-orb pf-orb-violet" style="width: 160px; height: 160px; bottom: -24px; right: -24px; z-index: -1;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="position: relative; padding: 112px 24px;">
+    <div style="max-width: 1152px; margin: 0 auto;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 48px;">
+        <div>
+          <p class="pf-text-green" style="font-family: 'Courier New', monospace; font-size: 12px; margin-bottom: 12px;">// loyihalar</p>
+          <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; color: #fff;">Men yaratgan va yaratayotgan ishlar</h2>
+        </div>
+        <p class="pf-muted" style="max-width: 380px; font-size: 14px;">
+          AI vositalari yordamida tez prototiplangan hamda an'anaviy kod bilan yakunlangan loyihalar to'plami.
+        </p>
+      </div>
+      <div id="projectsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="pf-section-border" style="position: relative; padding: 112px 24px;">
+    <div class="pf-orb pf-orb-violet" style="width: 640px; height: 640px; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.5;"></div>
+    <div style="max-width: 1152px; margin: 0 auto; position: relative; z-index: 10;">
+      <p class="pf-text-green" style="font-family: 'Courier New', monospace; font-size: 12px; margin-bottom: 12px;">// ko'nikmalar</p>
+      <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; color: #fff; margin-bottom: 48px;">Ish quroli</h2>
+      <div id="skillsContainer" style="display: flex; flex-direction: column; gap: 40px;"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="pf-section-border" style="position: relative; padding: 112px 24px;">
+    <div class="pf-orb pf-orb-green" style="width: 380px; height: 380px; bottom: -80px; left: 33%;"></div>
+    <div style="max-width: 672px; margin: 0 auto; position: relative; z-index: 10;">
+      <p class="pf-text-green" style="font-family: 'Courier New', monospace; font-size: 12px; margin-bottom: 12px; text-align: center;">// aloqa</p>
+      <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; color: #fff; text-align: center;">Loyiha haqida gaplashamizmi?</h2>
+      <p class="pf-muted" style="text-align: center; margin-top: 16px; max-width: 420px; margin-left: auto; margin-right: auto;">
+        Hamkorlik, savol yoki taklifingiz bo'lsa — quyidagi forma orqali yozing, tez orada javob beraman.
+      </p>
+      <form id="contactForm" class="pf-form-card" style="margin-top: 40px; display: flex; flex-direction: column; gap: 20px;">
+        <div>
+          <label style="display: block; font-size: 14px; font-weight: 500; color: #c7c7db; margin-bottom: 8px;">Ismingiz</label>
+          <input type="text" id="nameInput" placeholder="Sizning ismingiz" class="pf-input">
+          <p class="pf-error" id="nameError" style="display: none;"></p>
+        </div>
+        <div>
+          <label style="display: block; font-size: 14px; font-weight: 500; color: #c7c7db; margin-bottom: 8px;">Email</label>
+          <input type="text" id="emailInput" placeholder="siz@example.com" class="pf-input">
+          <p class="pf-error" id="emailError" style="display: none;"></p>
+        </div>
+        <div>
+          <label style="display: block; font-size: 14px; font-weight: 500; color: #c7c7db; margin-bottom: 8px;">Xabar</label>
+          <textarea rows="4" id="messageInput" placeholder="Loyihangiz haqida qisqacha yozing..." class="pf-input" style="resize: none;"></textarea>
+          <p class="pf-error" id="messageError" style="display: none;"></p>
+        </div>
+        <button type="submit" class="pf-btn-primary" style="width: 100%; justify-content: center;">Xabarni yuborish</button>
+        <p class="pf-text-green" id="successMsg" style="text-align: center; font-size: 14px; display: none;">Rahmat! Xabaringiz qabul qilindi.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pf-section-border" style="padding: 32px 24px;">
+    <div style="max-width: 1152px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+      <p class="pf-muted-2" style="font-family: 'Courier New', monospace; font-size: 14px;">© 2025 — Barcha huquqlar himoyalangan.</p>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="#" class="pf-social">GitHub</a>
+        <a href="#" class="pf-social">LinkedIn</a>
+        <a href="#" class="pf-social">Email</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Typewriter
+  const TOOLS = ["Lovable", "v0", "Bolt.new", "Replit"];
+  let typeIndex = 0, charIndex = 0, deleting = false;
+  const typeEl = document.getElementById("typewriter");
+  function typeLoop() {
+    const current = TOOLS[typeIndex % TOOLS.length];
+    if (!deleting && charIndex === current.length) {
+      setTimeout(() => { deleting = true; typeLoop(); }, 1400);
+      return;
+    }
+    if (deleting && charIndex === 0) {
+      deleting = false;
+      typeIndex++;
+      setTimeout(typeLoop, 200);
+      return;
+    }
+    charIndex += deleting ? -1 : 1;
+    typeEl.textContent = current.slice(0, charIndex);
+    setTimeout(typeLoop, deleting ? 45 : 90);
+  }
+  typeLoop();
+
+  // Smooth scroll
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("mobileMenu").style.display = "none";
+  }
+  function toggleMenu() {
+    const m = document.getElementById("mobileMenu");
+    m.style.display = m.style.display === "flex" ? "none" : "flex";
+  }
+  if (window.innerWidth <= 768) {
+    document.getElementById("mobileBtn").style.display = "block";
+  }
+  window.addEventListener("resize", () => {
+    document.getElementById("mobileBtn").style.display = window.innerWidth <= 768 ? "block" : "none";
+  });
+
+  // Projects
+  const PROJECTS = [
+    { title: "AI Tarjimon Bot", tag: "AI Loyiha", stack: ["Bolt.new", "Node.js", "OpenAI API"], desc: "Real-time matn tarjimasi va ovozli xabarlarni tanib olish uchun Telegram bot. Bolt.new yordamida bir kunda MVP qilib ishga tushirildi.", accent: "violet", status: "Ishlab chiqilmoqda" },
+    { title: "SaaS Landing Generator", tag: "AI Loyiha", stack: ["v0", "Next.js", "Vercel"], desc: "Startaplar uchun konversiyaga yo'naltirilgan landing sahifalarni soniyalarda generatsiya qiluvchi vosita. v0 promptlaridan komponentlar yig'ildi.", accent: "green", status: "Tugallangan" },
+    { title: "Task Manager AI", tag: "Full-stack", stack: ["Lovable", "Supabase", "Docker"], desc: "Vazifalarni avtomatik ustuvorlashtiruvchi shaxsiy task-manager. Lovable'da prototiplanib, Supabase bilan backendga ulandi.", accent: "violet", status: "Tugallangan" },
+    { title: "Ushbu Portfolio", tag: "Web Loyiha", stack: ["React", "Vite", "Tailwind"], desc: "Siz hozir ko'rayotgan sayt — AI vositalari va an'anaviy kod yozishni birlashtirgan shaxsiy portfolio.", accent: "green", status: "Live" },
+    { title: "DevOps Playground", tag: "Infratuzilma", stack: ["Docker", "Replit", "GitHub Actions"], desc: "Kichik loyihalarni tez konteynerlashtirib, CI/CD orqali avtomatik deploy qilish uchun shaxsiy sandbox muhiti.", accent: "violet", status: "Davom etmoqda" },
+    { title: "AI Portfolio Analyzer", tag: "AI Loyiha", stack: ["Bolt.new", "Node.js", "Claude API"], desc: "Boshqa dasturchilarning GitHub profilini tahlil qilib, ko'nikmalar xaritasini chizib beruvchi qiziqarli eksperiment.", accent: "green", status: "Reja qilingan" }
+  ];
+  const accentClass = {
+    violet: { card: "pf-card-violet", chip: "pf-chip-violet", text: "pf-text-violet" },
+    green: { card: "pf-card-green", chip: "pf-chip-green", text: "pf-text-green" }
+  };
+  const projectsGrid = document.getElementById("projectsGrid");
+  PROJECTS.forEach(p => {
+    const a = accentClass[p.accent];
+    const card = document.createElement("div");
+    card.className = "pf-card " + a.card;
+    card.innerHTML = `
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+        <span class="pf-chip ${a.chip}">${p.tag}</span>
+        <span class="pf-muted-2" style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: 'Courier New', monospace;">${p.status}</span>
+      </div>
+      <h3 style="margin-top: 16px; font-size: 18px; font-weight: 700; color: #fff;">${p.title}</h3>
+      <p class="pf-muted" style="margin-top: 8px; font-size: 14px; line-height: 1.7;">${p.desc}</p>
+      <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px;">${p.stack.map(s => `<span class="pf-tag">${s}</span>`).join("")}</div>
+      <button class="pf-link-cta ${a.text}" style="margin-top: 20px;">Batafsil ↗</button>
+    `;
+    projectsGrid.appendChild(card);
+  });
+
+  // Skills
+  const SKILLS = [
+    { name: "Lovable", group: "AI vositalar" },
+    { name: "v0", group: "AI vositalar" },
+    { name: "Bolt.new", group: "AI vositalar" },
+    { name: "Replit", group: "AI vositalar" },
+    { name: "React", group: "Frontend" },
+    { name: "Tailwind CSS", group: "Frontend" },
+    { name: "Node.js", group: "Backend" },
+    { name: "Docker", group: "DevOps" },
+    { name: "Git & GitHub", group: "DevOps" }
+  ];
+  const skillsContainer = document.getElementById("skillsContainer");
+  const groups = [...new Set(SKILLS.map(s => s.group))];
+  groups.forEach(g => {
+    const div = document.createElement("div");
+    div.innerHTML = `<h3 class="pf-muted-2" style="font-family: 'Courier New', monospace; font-size: 13px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">${g}</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+        ${SKILLS.filter(s => s.group === g).map(s => `<div class="pf-skill-chip"><span class="pf-text-green">●</span><span style="font-size: 14px; color: #e0e0ee; font-weight: 500;">${s.name}</span></div>`).join("")}
+      </div>`;
+    skillsContainer.appendChild(div);
+  });
+
+  // Contact form
+  const form = document.getElementById("contactForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("nameInput").value.trim();
+    const email = document.getElementById("emailInput").value.trim();
+    const message = document.getElementById("messageInput").value.trim();
+    let valid = true;
+    document.getElementById("nameError").style.display = "none";
+    document.getElementById("emailError").style.display = "none";
+    document.getElementById("messageError").style.display = "none";
+    if (!name) { document.getElementById("nameError").textContent = "Ismingizni kiriting"; document.getElementById("nameError").style.display = "block"; valid = false; }
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) { document.getElementById("emailError").textContent = "To'g'ri email kiriting"; document.getElementById("emailError").style.display = "block"; valid = false; }
+    if (!message) { document.getElementById("messageError").textContent = "Xabar bo'sh bo'lmasin"; document.getElementById("messageError").style.display = "block"; valid = false; }
+    if (!valid) return;
+    form.reset();
+    document.getElementById("successMsg").style.display = "block";
+    setTimeout(() => { document.getElementById("successMsg").style.display = "none"; }, 4000);
+  });
+</script>
+</body>
+</html>
